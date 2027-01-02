@@ -20,5 +20,16 @@
       "username": "{{ secrets.MEND_DHI_USERNAME }}",
       "password": "{{ secrets.MEND_DHI_PASSWORD }}"
     }
+  ],
+  "packageRules": [
+    {
+      "description": "Schedule Docker Rust image updates weekly",
+      "matchManagers": ["dockerfile"],
+      "matchDatasources": ["docker", "dhi.io"],
+      "matchPackageNames": ["rust"],
+      "matchCurrentValue": "1.*-debian13-sfw-dev",
+      "schedule": ["* 0-3 * * 1"],
+      "updateNotScheduled": false
+    }
   ]
 }
